@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phaser 3 Game #scene</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+</head>
+<body>
+  <h2 style="text-align:center;">Phaser 3 Game Framework - #scene</h2>
+
+  <script>
+    // === Membuat Scene ===
+    class MyScene extends Phaser.Scene {
+      constructor() {
+        super('MyScene');
+      }
+
+      create() {
+        // Menampilkan teks di tengah layar
+        this.add.text(180, 250, 'Halo! Ini Scene di Phaser 3 🎮', {
+          font: '28px Arial',
+          fill: '#ffffff'
+        });
+
+        // Menambahkan animasi lingkaran
+        const circle = this.add.circle(400, 350, 50, 0xff0000);
+        this.tweens.add({
+          targets: circle,
+          y: 200,
+          duration: 1000,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.easeInOut'
+        });
+      }
+    }
+
+    // === Konfigurasi Phaser Game ===
+    const config = {
+      type: Phaser.AUTO,
+      width: 800,
+      height: 600,
+      backgroundColor: '#1a237e',
+      scene: [MyScene]
+    };
+
+    // === Jalankan Game ===
+    const game = new Phaser.Game(config);
+  </script>
+</body>
+</html>
